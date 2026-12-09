@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow – Smart Focus Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <h1>FocusFlow</h1>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode">🌙</button>
+    </header>
+
+    <!-- Timer -->
+    <section class="panel" aria-label="Focus timer">
+      <label for="task-input" class="field-label">What are you working on?</label>
+      <input id="task-input" class="text-input" type="text" maxlength="80"
+             placeholder="e.g. Write project report" autocomplete="off">
+
+      <div class="ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-track" cx="100" cy="100" r="90"></circle>
+          <circle id="ring-progress" class="ring-progress" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="ring-text">
+          <span id="time-display" class="time" role="timer" aria-live="off">25:00</span>
+          <span id="status" class="status" aria-live="polite">Ready to focus</span>
+        </div>
+      </div>
+
+      <p id="completion" class="completion" role="status" hidden></p>
+
+      <div class="duration">
+        <label for="duration-select" class="field-label">Session length</label>
+        <select id="duration-select" class="select">
+          <option value="15">15 min</option>
+          <option value="25" selected>25 min</option>
+          <option value="45">45 min</option>
+          <option value="60">60 min</option>
+        </select>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn" class="btn btn-primary" type="button">Start</button>
+        <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- Daily statistics -->
+    <section class="panel" aria-label="Today's statistics">
+      <h2>Today</h2>
+      <div class="stats">
+        <div class="stat">
+          <span id="stat-sessions" class="stat-value">0</span>
+          <span class="stat-label">Sessions completed</span>
+        </div>
+        <div class="stat">
+          <span id="stat-minutes" class="stat-value">0</span>
+          <span class="stat-label">Minutes focused</span>
+        </div>
+      </div>
+      <ul id="session-list" class="session-list"></ul>
+      <p id="empty-message" class="empty">No sessions yet. Name your task and press Start.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
